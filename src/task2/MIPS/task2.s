@@ -10,7 +10,7 @@ task2:
     addi $sp, $sp, -4
     sw $ra, 0($sp) 
     addi $t0, $zero, 0 #initialise i 
-    move $t2, $a0  #copy row to t2
+    addi $t2, $a0, 0 #copy row to t2
 
 outerloop:
     slt $t3, $t0, $t2 #t0 = 1 if i < row
@@ -27,24 +27,24 @@ innerloop:
     j space #j!=0 print space
 
 star:
-    li $a0, 42 #42 is the ASCII for '*'
+    addi $a0, $zero, 42 #42 is the ASCII for '*'
     jal printChar
     addi $t1, $t1, 1 #j++
     j innerloop
 
 space: 
-    li $a0, 32 #32 is the ASCII for ' '
+    addi $a0, $zero, 32 #32 is the ASCII for ' '
     jal printChar
     j star_after_space
 
 star_after_space:
-    li $a0, 42
+    addi $a0, $zero, 42
     jal printChar
     addi $t1, $t1, 1 #j++
     j innerloop
 
 newline:
-    li $a0, 10 
+    addi $a0, $zero, 10
     jal printChar
     addi $t0, $t0, 1 #i++
     j outerloop
