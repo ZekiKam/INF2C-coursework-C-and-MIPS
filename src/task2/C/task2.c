@@ -10,7 +10,7 @@ void task2(int rows)
 		// character in each rows
 		for (int j = 0; j <= i; j++)
 		{
-			if (j) printChar(' ');
+			if (j) printChar(' '); //if j != 0, print a space
 			printChar('*');
 		}
 		printLn();
