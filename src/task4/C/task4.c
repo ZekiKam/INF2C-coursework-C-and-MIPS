@@ -11,6 +11,7 @@ int find_len(const char *s) {
 	return l;
 }
 
+// str1 and str2 are pointers
 int task4(const char *str1, const char *str2) {
 	// Your code here
 	// Compare char by char
