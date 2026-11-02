@@ -21,33 +21,44 @@ innerloop:
     # (j <= i) == not(i < j)
     slt $t3, $t0, $t1  #t1 = 1 if i < j
     bne $t3, $zero, newline #if not(i < j), end innerloop
+    nop
 
     #j==0 print star
     beq $t1, $zero, star
+    nop
     j space #j!=0 print space
+    nop
 
 star:
     addi $a0, $zero, 42 #42 is the ASCII for '*'
     jal printChar
+    nop
     addi $t1, $t1, 1 #j++
     j innerloop
+    nop
 
 space: 
     addi $a0, $zero, 32 #32 is the ASCII for ' '
     jal printChar
+    nop
     j star_after_space
+    nop
 
 star_after_space:
     addi $a0, $zero, 42
     jal printChar
+    nop
     addi $t1, $t1, 1 #j++
     j innerloop
+    nop
 
 newline:
     addi $a0, $zero, 10
     jal printChar
+    nop
     addi $t0, $t0, 1 #i++
     j outerloop
+    nop
 
 endloop:
     lw $ra, 0($sp) #restore return address
