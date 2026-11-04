@@ -56,5 +56,5 @@ int task7(const char *input, char *output) {
 		}
 		i++;
 	}
-	return find_len(output);
+	return output_len;
 }
