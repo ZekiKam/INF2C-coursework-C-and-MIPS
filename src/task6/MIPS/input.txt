@@ -3,5 +3,10 @@ int test(int a)
 {
 	int c = a + a;
 	/* return the result */
+	int/**/y = 10;
+	/* multi
+	block
+	comment
+	*/
 	return c;
 }

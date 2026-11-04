@@ -46,12 +46,17 @@ int task6(const char *input, char *output) {
 		if (comment == 0) {
 			// Start of a line comment
 			if ((input[i] == '/') && (input[i+1] == '/')) {
+				// branch1 in MIPS
 				comment = 1;
 				i += 2; // advance i past the second char so it doesn't get checked again
 			}
 
 			// Start of a block comment
 			else if ((input[i] == '/') && (input[i+1] == '*')) {
+				output[output_index] = ' '; // insert a space when detected the beginning of a block comment
+				// so that e.g. int/**/x = 1 will result in int x = 1 instead of intx = 1
+				output_index++;
+				// branch2 in MIPS
 				comment = 2;
 				i += 2; // advance i past the second char so it doesn't get checked again
 			}
@@ -68,9 +73,10 @@ int task6(const char *input, char *output) {
 		else if (comment == 1) {
 			// Reached the end of a line comment
 			if (input[i] == '\n') {
+				// branch 3
 				comment = 0;
 				output[output_index] = input[i];
-				output_index ++;
+				output_index++;
 			}
 			i++;
 		}
@@ -78,6 +84,7 @@ int task6(const char *input, char *output) {
 		// Inside block comment
 		else if (comment == 2) { 
 			if ((input[i] == '*') && (input[i+1] == '/')) {
+				/// branch 4
 				comment = 0;
 				i += 2; // advance i past the second char so it doesn't get checked again
 			}

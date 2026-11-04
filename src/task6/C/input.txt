@@ -2,9 +2,15 @@
 int test(int a)
 {
 	int c = a + a;
+   int/* */x = 5;
 	/* return the result */
 	return c;
 }
+
+int/* comment */ value = 1;
+// remove this line
+int other = 2;
+
 
 ------------ My tests -------------
 // Comment before code

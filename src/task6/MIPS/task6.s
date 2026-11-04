@@ -2,8 +2,155 @@
 .globl task6
 # Remove comments; write a NUL-terminated result and return its byte length, or -1.
 # Arguments in $a0/$a1; result in $v0. Preserve $s0-$s7 and $sp.
+
+#t0 comment
+#t1 output_index
+#t2 i
+#t3 input[i]
+#t4 input[i+1]
+#t5 ascii of '*'
+#t6 output[output_index]
+#t7 free
+#t8 free
+#t9 free
+
 task6:
     # Add your code here.
-    li $v0, -1
+    # Store return address in memory
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
+    # Initialise variables
+    # a0 = input string pointer; a1 = output buffer pointer
+    addi $t0, $zero, 0 # t0 = comment = 0
+    addi $t1, $zero, 0 # t1 = output_index = 0
+    addi $t2, $zero, 0 # t2 = i = 0
+
+while_loop:
+    add $t3, $a0, $t2 # work out address of input[i] = input pointer + i
+    lb $t3, 0($t3) # t3 = input[i] 
+    add $t4, $a0, $t2 # work out address of input[i+1] = input pointer + [i+1]
+    addi $t4, $t4, 1
+    lb $t4, 0($t4) # t4 = input[i+1] 
+    
+    # while (input[i] != '\0')
+    beq $t3, $zero, return_output_index # exit while loop and return output_index
+    nop
+    
+    # -------- while loop body --------- 
+    # if (comment == 0): branch to comment0
+    beq $t0, $zero, comment0 
+    nop
+    # if (comment == 1): branch to comment1 
+    addi $t5, $zero, 1 # t5 as temp holder for value 1
+    beq $t0, $t5, comment1 
+    nop
+    # if (comment == 2): branch to comment2
+    addi $t5, $zero, 2 # t5 as temp holder for value 2
+    beq $t0, $t5, comment2 
+    nop
+
+# ------- comment0 stuff -------
+comment0:
+    # if ((input[i] == '/') && (input[i+1] == '/'))
+    # Start of a line comment
+    addi $t5, $zero, 47 # t5 = ascii of '/'
+    # seq is a pseudo-instruction, make sure it works
+    seq $t6, $t3, $t5 # if (input[i] == '/'): t6 = 1
+    seq $t7, $t4, $t5 # if (input[i+1] == '/'): t7 = 1
+    and $t8, $t6, $t7 # t8 = ((input[i] == '/') && (input[i+1] == '/')) 
+    addi $t6, $zero, 1 # temp hold value 1 in t6
+    beq $t8, $t6, branch1 # find this branch1 comment in C program (line 49)
+    nop
+
+    # else if ((input[i] == '/') && (input[i+1] == '*')) 
+    # Start of a block comment
+    seq $t6, $t3, $t5 # if (input[i] == '/'): t6 = 1
+    addi $t5, $zero, 42 # t5 = ascii of '*'
+    seq $t7, $t4, $t5 # if (input[i+1] == '*'): t7 = 1
+    and $t8, $t6, $t7 # t8 = ((input[i] == '/') && (input[i+1] == '/')) 
+    addi $t9, $zero, 1 # temp hold value 1 in t6
+    beq $t8, $t9, branch2 # find branch2 comment in C program (line 56)
+    nop
+
+    # else
+    # In the middle of a comment
+    add $t6, $a1, $t1 # work out address of output[output_index] = output pointer + output_index
+    sb $t3, 0($t6) # write output[output_index] = input[i] to output buffer
+    addi $t2, $t2, 1 # i++
+    addi $t1, $t1, 1 # output_index++
+    j while_loop 
+    nop
+ 
+branch1:
+    addi $t0, $zero, 1 # comment = 1
+    addi $t2, $t2, 2 # i += 2
+    j while_loop 
+    nop
+
+branch2:
+    addi $t5, $zero, 32 # t5 = ascii of space
+    add $t6, $a1, $t1 # address of output[output_index] = output pointer + output_index
+    sb $t5, 0($t6) # write a space ' ' at output[output_index]
+    addi $t1, $t1, 1 # output_index++
+    addi $t0, $zero, 2 # comment = 2
+    addi $t2, $t2, 2 # i += 2 
+    j while_loop
+    nop
+
+
+# ------- comment1 stuff -------
+comment1:
+    # Inside a line comment
+    addi $t5, $zero, 10 # t5 = ascii of '\n'
+    seq $t7, $t3, $t5 # if (input[i] == '\n'): t7 = 1
+    addi $t8, $zero, 1 # t8 as temp holder for value 1
+    beq $t7, $t8, branch3 # find branch3 comment in C program (line 73)
+    nop
+    addi $t2, $t2, 1 # i++
+    j while_loop
+    nop
+
+branch3:
+    addi $t0, $zero, 0 # comment = 0
+    add $t6, $zero, $t3 # output[output_index] = input[i]
+
+    add $t6, $a1, $t1 # # work out address of output[output_index] = output pointer + output_index
+    sb $t3, 0($t6) # write output[output_index] = input[i] to output buffer
+
+    addi $t1, $t1, 1 # output_index++
+    addi $t2, $t2, 1 # i++
+    j while_loop
+    nop
+
+
+# ------- comment2 stuff -------
+comment2:
+    addi $t5, $zero, 42 # t5 = ascii of '*'
+    seq $t7, $t3, $t5 # if (input[i] == '*'): t7 = 1
+    addi $t5, $zero, 47 # t5 = ascii of '/'
+    seq $t8, $t4, $t5 # if (input[i+1] == '/'): t8 = 1
+    and $t5, $t7, $t8 # if ((input[i] == '*') && (input[i+1] == '/')): t5 = 1
+    addi $t7, $zero, 1 # t7 as temp holder for value 1
+    beq $t5, $t7, branch4 # find branch4 comment in C program (line 84)
+    nop
+    # else
+    addi $t2, $t2, 1 # i++
+    j while_loop
+    nop
+
+branch4:
+    addi $t0, $zero, 0 # comment = 0
+    addi $t2, $t2, 2 # i += 2
+    j while_loop
+    nop
+
+# --------------------
+
+return_output_index:
+    add $v0, $zero, $t1
+    lw $ra, 0($sp) #restore return address
+    addi $sp, $sp, 4
     jr $ra
     nop
+    addi $sp, $sp, 4
