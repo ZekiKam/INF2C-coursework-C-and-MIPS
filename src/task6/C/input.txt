@@ -5,3 +5,115 @@ int test(int a)
 	/* return the result */
 	return c;
 }
+
+------------ My tests -------------
+// Comment before code
+int a = 10;
+
+/* Comment between variables */
+int b = 20; // End-of-line comment
+
+int c = 30;
+
+/*
+   Multiline comment
+   spanning several lines
+*/
+int d = 40;
+
+// Multiple consecutive comments
+// Second line comment
+/* Block comment */
+int e = 50;
+
+/* Comment at the beginning of a line */
+int f = 60; /* Comment in the middle of a line */ int g = 70;
+
+// Comment with no space after marker
+int h = 80;
+
+/*Comment with no space after marker*/
+int i = 90;
+
+/*       Comment with lots of spaces       */
+int j = 100;
+
+// Comment containing symbols: !@#$%^&*()_+-={}[]:;'<>,.?/
+int k = 110;
+
+/*
+   Comment with blank lines
+
+
+   and more text
+*/
+int l = 120;
+
+/**/
+/* */
+/*
+*/
+int m = 130;
+
+/* First */ int n = 140; /* Second */ int o = 150; // Third
+
+// Consecutive block comments
+/* One */
+/* Two */
+/* Three */
+int p = 160;
+
+/* Comment before closing code */
+int q = 170; // Comment at the end
+
+// Final comment
+
+------- Expected output for my test --------
+int a = 10;
+
+
+int b = 20; 
+
+int c = 30;
+
+
+int d = 40;
+
+
+
+
+int e = 50;
+
+
+int f = 60;  int g = 70;
+
+
+int h = 80;
+
+
+int i = 90;
+
+
+int j = 100;
+
+
+int k = 110;
+
+
+int l = 120;
+
+
+
+
+int m = 130;
+
+ int n = 140;  int o = 150; 
+
+
+
+
+
+int p = 160;
+
+
+int q = 170; 

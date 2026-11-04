@@ -11,4 +11,4 @@ static int run(const char *filename, const char *destination)
 		return 1;
 	return saveFile(destination, output, n) != 0;
 }
-int main(void) { return run("input.txt", "output.txt"); }
+int main(void) { return run("input.txt", "output.txt"); } 
