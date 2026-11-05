@@ -7,15 +7,15 @@
 task2:
     # Add your code here.
     #Save return address to the top of the stack
-    addi $sp, $sp, -4
+    addiu $sp, $sp, -4
     sw $ra, 0($sp) 
-    addi $t0, $zero, 0 #initialise i 
-    addi $t2, $a0, 0 #copy row to t2
+    addiu $t0, $zero, 0 #initialise i 
+    addiu $t2, $a0, 0 #copy row to t2
 
 outerloop:
     slt $t3, $t0, $t2 #t0 = 1 if i < row
     beq $t3, $zero, endloop #if not(i < row)
-    addi $t1, $zero, 0 #reset j 
+    addiu $t1, $zero, 0 #reset j 
 
 innerloop:
     # (j <= i) == not(i < j)
@@ -30,38 +30,38 @@ innerloop:
     nop
 
 star:
-    addi $a0, $zero, 42 #42 is the ASCII for '*'
+    addiu $a0, $zero, 42 #42 is the ASCII for '*'
     jal printChar
     nop
-    addi $t1, $t1, 1 #j++
+    addiu $t1, $t1, 1 #j++
     j innerloop
     nop
 
 space: 
-    addi $a0, $zero, 32 #32 is the ASCII for ' '
+    addiu $a0, $zero, 32 #32 is the ASCII for ' '
     jal printChar
     nop
     j star_after_space
     nop
 
 star_after_space:
-    addi $a0, $zero, 42
+    addiu $a0, $zero, 42
     jal printChar
     nop
-    addi $t1, $t1, 1 #j++
+    addiu $t1, $t1, 1 #j++
     j innerloop
     nop
 
 newline:
-    addi $a0, $zero, 10
+    addiu $a0, $zero, 10
     jal printChar
     nop
-    addi $t0, $t0, 1 #i++
+    addiu $t0, $t0, 1 #i++
     j outerloop
     nop
 
 endloop:
     lw $ra, 0($sp) #restore return address
-    addi $sp, $sp, 4
+    addiu $sp, $sp, 4
     jr $ra
     nop

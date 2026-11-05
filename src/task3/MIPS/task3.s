@@ -6,11 +6,11 @@
 task3:
     # Add your code here.
     #Save return address to the top of the stack
-    addi $sp, $sp, -4
+    addiu $sp, $sp, -4
     sw $ra 0($sp)
 
     add $t0, $a0, $zero #t0 = rows
-    addi $t1, $zero, 1 #initialise i
+    addiu $t1, $zero, 1 #initialise i
 
 loop:
     sll $t3, $t0, 1 #t3 = rows * 2
@@ -25,19 +25,19 @@ loop:
 
 #if t2 = 0 (i <= rows): execute if_part
 if_part:
-    add $t4, $t1, $zero # j = i
+    addu $t4, $t1, $zero # j = i
     j calculate_left_spaces
     nop
 
 else_part:
     # j = t4
-    sub $t4, $t3, $t1 #j = 2 * rows - i
+    subu $t4, $t3, $t1 #j = 2 * rows - i
     # t3 = 2 * rows
 
 calculate_left_spaces: #left spaces = 2 * (rows - j)
-    sub $t3, $t0, $t4 #t3 = rows - j
+    subu $t3, $t0, $t4 #t3 = rows - j
     sll $t3, $t3, 1 #t3 = left_spaces
-    addi $t5, $zero, 0 # reset the for loop counter k = 0 before printing left spaces
+    addiu $t5, $zero, 0 # reset the for loop counter k = 0 before printing left spaces
 
 inner_loop1:
     slt $t2, $t5, $t3 #if (k < left_spaces): t2 = 1
@@ -45,27 +45,27 @@ inner_loop1:
     nop
 
     #keep printing spaces until loop breaks
-    add $a0, $zero, 32
+    addu $a0, $zero, 32
     jal printChar
     nop
 
-    addi $t5, $t5, 1 # k++
+    addiu $t5, $t5, 1 # k++
     j inner_loop1 #continue looping
     nop
 
 print_star:
     #if j == 1, go straight to printLn after printing a star
-    addi $a0, $zero, 42 #print star
+    addiu $a0, $zero, 42 #print star
     jal printChar
     nop
-    addi $t2, $zero, 1 # temp placeholder for 1
+    addiu $t2, $zero, 1 # temp placeholder for 1
     beq $t4, $t2, end_current_line # if j == 1, end this current outerloop
     nop
 
     # Calculate t6 = gaps = 4 * j - 5
     sll $t6, $t4, 2 
-    addi $t6, $t6, -5 
-    addi $t5, $zero, 0 # reset the for loop counter k = 0 before printing gap spaces
+    addiu $t6, $t6, -5 
+    addiu $t5, $zero, 0 # reset the for loop counter k = 0 before printing gap spaces
 
 inner_loop2:
     slt $t2, $t5, $t6 # if k < gaps: t2 = 1
@@ -73,29 +73,29 @@ inner_loop2:
     nop
 
     # Keep printing spaces until loop breaks
-    addi $a0, $zero, 32
+    addiu $a0, $zero, 32
     jal printChar
     nop
 
-    addi $t5, $t5, 1 # k++
+    addiu $t5, $t5, 1 # k++
     j inner_loop2
     nop
 
 print_second_star:
-    addi $a0, $zero, 42
+    addiu $a0, $zero, 42
     jal printChar
     nop
 
 end_current_line: #end current outer loop (increment i)
     jal printLn #new line
-    addi $t1, $t1, 1 # i++ 
+    addiu $t1, $t1, 1 # i++ 
     j loop
     nop
 
 endloop:
     #restore return address
     lw $ra, 0($sp) 
-    addi $sp, $sp, 4
+    addiu $sp, $sp, 4
     jr $ra
     nop
 
