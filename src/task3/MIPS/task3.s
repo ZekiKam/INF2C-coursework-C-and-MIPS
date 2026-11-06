@@ -96,6 +96,7 @@ print_second_star:
 
 end_current_line: #end current outer loop (increment i)
     jal printLn #new line
+    nop
     addiu $s1, $s1, 1 # i++ 
     j loop
     nop

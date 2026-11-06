@@ -3,6 +3,10 @@
 void task3(int rows) {
 	// Your code here to implement the functionality for task3
 	// Empty diamond pattern given number of rows
+	if (rows <= 0) { // return nothing for non-positive number of rows
+		return;
+	}
+	
 	for (int i = 1; i <  2 * rows; i++) { //total lines = 2 * row - 1
 		int j;
 		int left_spaces;
