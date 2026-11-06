@@ -1,5 +1,6 @@
 .data
-stack: .space 4096 # A buffer for storing commentless input
+stack: .space 4096 # A buffer for storing opening brackets
+new_input: .space 4096 # A buffer for storing commentless input
 
 .text
 .globl bonus1
@@ -194,7 +195,12 @@ while_loop_brackets: # while (s[i] != '\0')
     # (s[i] == '(' || s[i] == '{' || s[i] == '[')
     or $t5, $t5, $t6 # '(' || '{'
     or $t5, $t5, $t7 # ('(' || '{') || '['
-    bne $t5, $zero, branch1_brackets
+    beq $t5, $zero, branch1_brackets # if condition is false
+    nop
+    # Check stack has space before pushing
+    addiu $t4, $zero, 4096
+    sltu $t5, $t2, $t4
+    beq $t5, $zero, return_1_brackets
     nop
     addu $t4, $t1, $t2 # stack[pointer]
     sb $t3, 0($t4) # Store s[i] in stack[pointer]
@@ -447,30 +453,35 @@ bonus1:
     # remove_comments needs two arguments:
     # a0 is already = input
     # a1 = new_input
-    add $a1, $zero, $t0 
-    jr remove_comments
+    addu $a1, $zero, $t0
+    jal remove_comments
     nop
 
     la $a0, new_input
-    jr check_brackets
+    jal check_brackets
     nop
-    addiu $t1, $zero, $ra # t1 = return value of check_brackets (1/ 0)
-    bne $t1, $zero, invalid_syntax
+    # v0 = return value of check_brackets (1/ 0)
+    bne $v0, $zero, invalid_syntax
     nop
 
     la $a0, new_input
-    jr check_semicolons
+    jal check_semicolons
     nop
-    addiu $t2, $zero, $ra
-    bne $t1, $zero, invalid_syntax
+    # v0 = return value of check_semicolons (1/ 0)
+    bne $v0, $zero, invalid_syntax
+    nop
+
+    # Both checks returned 0 -> valid syntax
+    addiu $v0, $zero, 0
+    j end_bonus1
     nop
 
 invalid_syntax:
     addiu $v0, $zero, 1 # return 1
-    ;≥;restore return address
+
+end_bonus1:
+    # restore return address
     lw $ra, 0($sp)
-    jr $ra
     addiu $sp, $sp, 4
+    jr $ra
     nop
-
-

@@ -1,8 +1,9 @@
 // this function multiplies the input by 2.
 int test(int a)
 {
-	int c = a + a;
-   int/* */x = 5;
+   int c = a + a;
+   int b = 1; //hi
+   int/**/x = 5;
 	/* return the result */
 	return c;
 }
@@ -10,6 +11,11 @@ int test(int a)
 int/* comment */ value = 1;
 // remove this line
 int other = 2;
+
+int another(int b) { //comment
+   int j = 0; //comment
+   int l = 0;
+}
 
 
 ------------ My tests -------------

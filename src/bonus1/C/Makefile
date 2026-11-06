@@ -1,6 +1,6 @@
 CC=gcc
-CFLAGS=-I.
-DEP_OBJ = bonus1.o libio.o
+CFLAGS=-I. 
+DEP_OBJ = bonus1.o libio.o 
 OBJ = main.o $(DEP_OBJ)
 EVAL_OBJ = eval.o $(DEP_OBJ)
 
