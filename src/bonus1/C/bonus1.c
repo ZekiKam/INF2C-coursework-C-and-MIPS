@@ -99,22 +99,28 @@ int check_brackets(const char *s) {
             stack[pointer] = s[i]; // Add s[i] to the stack
             pointer++; // increment pointer
         }
+        // branch1
         else if (s[i] == ')' || s[i] == '}' || s[i] == ']') { // elif s[i] == close bracket
             if (pointer == 0) { // stack is empty (i.e. there is no opening bracket)
                 return 1;
             }
             else { // stack is non-empty (i.e. there is something, but need to check if it's the right type of opening bracket)
                 if (s[i] == ')') {
+                    // branch2
                     if (stack[pointer-1] != '(') { // is the top item in the stack currently a '('?
                         return 1; // incorrect syntax if not
                     }
                 }
+                // branch3
                 if (s[i] == ']') {
+                    // branch4
                     if (stack[pointer-1] != '[') {
                         return 1;
                     }
                 }
+                // branch5
                 if (s[i] == '}') {
+                    // branch6
                     if (stack[pointer-1] != '{') {
                         return 1;
                     }
