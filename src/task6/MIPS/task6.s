@@ -29,13 +29,14 @@ task6:
 while_loop:
     add $t3, $a0, $t2 # work out address of input[i] = input pointer + i
     lbu $t3, 0($t3) # t3 = input[i] 
-    add $t4, $a0, $t2 # work out address of input[i+1] = input pointer + [i+1]
-    addi $t4, $t4, 1
-    lbu $t4, 0($t4) # t4 = input[i+1] 
-    
+
     # while (input[i] != '\0')
     beq $t3, $zero, return_output_index # exit while loop and return output_index
     nop
+
+    add $t4, $a0, $t2 # work out address of input[i+1] = input pointer + [i+1]
+    addi $t4, $t4, 1
+    lbu $t4, 0($t4) # t4 = input[i+1] 
     
     # -------- while loop body --------- 
     # if (comment == 0): branch to comment0
@@ -74,7 +75,7 @@ comment0:
     nop
 
     # else
-    # In the middle of a comment
+    # Not in a comment, so copy the char
     add $t6, $a1, $t1 # work out address of output[output_index] = output pointer + output_index
     sb $t3, 0($t6) # write output[output_index] = input[i] to output buffer
     addi $t2, $t2, 1 # i++
@@ -113,9 +114,7 @@ comment1:
 
 branch3:
     addi $t0, $zero, 0 # comment = 0
-    add $t6, $zero, $t3 # output[output_index] = input[i]
-
-    add $t6, $a1, $t1 # # work out address of output[output_index] = output pointer + output_index
+    add $t6, $a1, $t1 # work out address of output[output_index] = output pointer + output_index
     sb $t3, 0($t6) # write output[output_index] = input[i] to output buffer
 
     addi $t1, $t1, 1 # output_index++
@@ -148,9 +147,10 @@ branch4:
 # --------------------
 
 return_output_index:
+    add $t6, $a1, $t1 # t6 = address of output[output_index]
+    sb $zero, 0($t6) # output[output_index] = '\0' (NUL-terminate the result)
     add $v0, $zero, $t1
     lw $ra, 0($sp) #restore return address
     addi $sp, $sp, 4
     jr $ra
     nop
-    addi $sp, $sp, 4

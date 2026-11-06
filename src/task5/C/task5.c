@@ -15,6 +15,11 @@ int task5(const char *str1, const char *str2) {
 	int l2 = find_len(str2);
 	int count = 0;
 
+	// If pattern is empty: no matches
+	if (l2 == 0) {
+		return 0;
+	}
+
 	// Count the number of occurrences of str2 in str1
 	for (int i=0; i < (l1-l2+1); i++) {
 		int match = 1; // True

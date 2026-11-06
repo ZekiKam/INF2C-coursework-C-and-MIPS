@@ -93,10 +93,7 @@ int task6(const char *input, char *output) {
 			}
 		}
 	}
+	// NUL-terminated result and return its byte length
+	output[output_index] = '\0';
 	return output_index;
 }
-
-
-
-	
-

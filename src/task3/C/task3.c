@@ -17,24 +17,16 @@ void task3(int rows) {
 
 		left_spaces = 2 * (rows - j); // leading spaces before the first star
 		// the top and bottom of the diamond (just left spaces and one star)
-		if (j == 1) {
-			//inner_loop1
-			// Print left spaces
-			for (int k = 0; k < left_spaces; k++) {
-				printChar(' ');
-			}
-			printChar('*'); // print the star
-		}
-
-		else {
-			//inner_loop1 again
-			// print left spaces
-			for (int k = 0; k < left_spaces; k++) {
-				printChar(' ');
-			}
-			printChar('*'); // print the star
 			
-			// Print gaps
+		//inner_loop1
+		// Print left spaces, then the first star, in every line
+		for (int k = 0; k < left_spaces; k++) {
+			printChar(' ');
+		}
+		printChar('*'); // print the star
+
+		// Lines other than the top and bottom will all get gaps and a second star
+		if (j > 1) {
 			gaps = 4 * j - 5;
 			//inner_loop2
 			for (int k = 0; k < gaps; k++) { 
@@ -43,5 +35,5 @@ void task3(int rows) {
 			printChar('*'); // print the star
 		}
 		printLn();
- 	}
+	}
 }
