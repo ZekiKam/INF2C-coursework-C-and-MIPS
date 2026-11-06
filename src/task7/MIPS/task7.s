@@ -42,7 +42,7 @@ task7:
 while_loop:
     # while (input[i] != '\0')
     add $t4, $a0, $t1 # t4 = address of input[i]
-    lb $t4, 0($t4) # load value of input[i] into t4
+    lbu $t4, 0($t4) # load value of input[i] into t4
     beq $t4, $zero, return_output_len # if (input[i] == '\0'): return output_len (end of while loop)
     nop
 
@@ -56,7 +56,7 @@ while_loop:
 inner_while_loop:
     # while (current_substring[j] != '\0')
     add $t7, $t0, $t6 # t7 = address of current_substring[j]
-    lb $t7, 0($t7) # load value of current_substring[j] into t7
+    lbu $t7, 0($t7) # load value of current_substring[j] into t7
     beq $t7, $zero, branch3 # line 29 in C program
     nop
     # if (input[i] == current_substring[j])
@@ -99,7 +99,7 @@ for_loop_k:
     add $t9, $t0, $t8 # t9 = address of (current_substring[k + removed_chars])
 
     # current_substring[k] = current_substring[k + removed_chars]
-    lb $t8, 0($t9) # load the value in current_substring[k + removed_chars] into t8
+    lbu $t8, 0($t9) # load the value in current_substring[k + removed_chars] into t8
     sb $t8, 0($t7) # write t7 into address of current_substring[k]
 
     addi $t5, $t5, 1 # k++
@@ -145,7 +145,7 @@ branch7:  # save the longest substring to output
     add $t8, $a1, $t4 # t8 = address of output[x] = output pointer + x
     add $t9, $t0, $t4 # t9 = address of current_substring[x] = current_substring pointer + x
     # output[x] = current_substring[x]
-    lb $t7, 0($t9) 
+    lbu $t7, 0($t9) 
     sb $t7, 0($t8)
 
     addi $t4, $t4, 1 # x++

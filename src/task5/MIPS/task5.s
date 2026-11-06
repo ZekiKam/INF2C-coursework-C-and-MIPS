@@ -9,7 +9,7 @@ find_len:
 
 find_len_loop:
     # Each char is stored as one byte, followed by \0 at the end
-    lb $t0, 0($a0) # load (byte) s[l] (current char)
+    lbu $t0, 0($a0) # load (byte) s[l] (current char)
     beq $t0, $zero, find_len_end # if end of string (current == null): return
 
     addi $v0, $v0, 1 # l++
@@ -75,8 +75,8 @@ inner_loop:
     add $t5, $t4, $t7 # temp hold i+j for indexing  
     add $t8, $s0, $t5 # t8 = address of str1[i+j] = address of str1 + (i+j)
     add $t9, $s1, $t7 # t9 = address of str2[j] = address of str2 + j
-    lb $t8, 0($t8) # Load character t8 = str1[i+j]
-    lb $t9, 0($t9) # Load character t9 = str2[j]
+    lbu $t8, 0($t8) # Load character t8 = str1[i+j]
+    lbu $t9, 0($t9) # Load character t9 = str2[j]
 
     # if statement inside inner loop
     # if chars are diff, stop checking this match

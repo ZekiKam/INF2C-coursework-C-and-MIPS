@@ -28,10 +28,10 @@ task6:
 
 while_loop:
     add $t3, $a0, $t2 # work out address of input[i] = input pointer + i
-    lb $t3, 0($t3) # t3 = input[i] 
+    lbu $t3, 0($t3) # t3 = input[i] 
     add $t4, $a0, $t2 # work out address of input[i+1] = input pointer + [i+1]
     addi $t4, $t4, 1
-    lb $t4, 0($t4) # t4 = input[i+1] 
+    lbu $t4, 0($t4) # t4 = input[i+1] 
     
     # while (input[i] != '\0')
     beq $t3, $zero, return_output_index # exit while loop and return output_index

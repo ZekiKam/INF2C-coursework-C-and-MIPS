@@ -13,7 +13,7 @@ find_len_loop:
     beq $t0, $zero, find_len_end # if end of string (current == null): return
 
     addiu $v0, $v0, 1 # l++
-    addi $a0, $a0, 1 # Next char in string (next byte)
+    addiu $a0, $a0, 1 # Next char in string (next byte)
     j find_len_loop
 
 find_len_end:
