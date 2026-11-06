@@ -164,6 +164,7 @@ int check_semicolons(const char *s) {
             // Find the last non-space char of the line before '\n'
             int j = 1;
             char c = '\0'; 
+            // inner_while
             while (((i-j) >= 0) && (s[i - j] != '\n')) { // keep searching backwards from the current pos until you reach the previous '\n'
                 if (s[i-j] != ' ' && s[i-j] != '\t' && s[i-j] != '\r') { // first non-space char from '\n'
                     c = s[i-j];
@@ -171,6 +172,7 @@ int check_semicolons(const char *s) {
                 }
                 j++;
             }
+            // branch2
             if (c != '\0') { // ignore empty lines
                 // If not empty line: check whether the line has a valid ending 
                 if (!(c == ';' || c == ':' || c == '{' || c == '}')) {
@@ -178,6 +180,7 @@ int check_semicolons(const char *s) {
                 }
             }
         }
+        // branch1
         if (s[i] == '\0') { // ensures final line is checked
             break; // stop the infinite loop when reached final line
         }

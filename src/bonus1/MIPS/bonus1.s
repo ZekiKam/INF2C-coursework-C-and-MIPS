@@ -29,7 +29,7 @@ remove_comments:
     addi $t1, $zero, 0 # t1 = output_index = 0
     addi $t2, $zero, 0 # t2 = i = 0
 
-while_loop:
+while_loop_comments:
     add $t3, $a0, $t2 # work out address of input[i] = input pointer + i
     lbu $t3, 0($t3) # t3 = input[i] 
 
@@ -83,13 +83,13 @@ comment0:
     sb $t3, 0($t6) # write output[output_index] = input[i] to output buffer
     addi $t2, $t2, 1 # i++
     addi $t1, $t1, 1 # output_index++
-    j while_loop 
+    j while_loop_comments
     nop
  
 branch1:
     addi $t0, $zero, 1 # comment = 1
     addi $t2, $t2, 2 # i += 2
-    j while_loop 
+    j while_loop_comments
     nop
 
 branch2:
@@ -99,7 +99,7 @@ branch2:
     addi $t1, $t1, 1 # output_index++
     addi $t0, $zero, 2 # comment = 2
     addi $t2, $t2, 2 # i += 2 
-    j while_loop
+    j while_loop_comments
     nop
 
 
@@ -112,7 +112,7 @@ comment1:
     beq $t7, $t8, branch3 # find branch3 comment in C program (line 73)
     nop
     addi $t2, $t2, 1 # i++
-    j while_loop
+    j while_loop_comments
     nop
 
 branch3:
@@ -122,7 +122,7 @@ branch3:
 
     addi $t1, $t1, 1 # output_index++
     addi $t2, $t2, 1 # i++
-    j while_loop
+    j while_loop_comments
     nop
 
 
@@ -138,13 +138,13 @@ comment2:
     nop
     # else
     addi $t2, $t2, 1 # i++
-    j while_loop
+    j while_loop_comments
     nop
 
 branch4:
     addi $t0, $zero, 0 # comment = 0
     addi $t2, $t2, 2 # i += 2
-    j while_loop
+    j while_loop_comments
     nop
 
 # --------------------
@@ -177,10 +177,10 @@ check_brackets:
     addiu $t2, $zero, 0 # t2 = pointer = 0
 
     
-while_loop: # while (s[i] != '\0')
+while_loop_brackets: # while (s[i] != '\0')
     addu $t4, $a0, $t0 # work out address of s[i] = s pointer + i
     lbu $t3, 0($t4) # t3 = s[i] 
-    beq $t3, $zero, end_while
+    beq $t3, $zero, end_while_brackets
     nop
 
     # while loop body
@@ -194,15 +194,15 @@ while_loop: # while (s[i] != '\0')
     # (s[i] == '(' || s[i] == '{' || s[i] == '[')
     or $t5, $t5, $t6 # '(' || '{'
     or $t5, $t5, $t7 # ('(' || '{') || '['
-    bne $t5, $zero, branch1
+    bne $t5, $zero, branch1_brackets
     nop
     addu $t4, $t1, $t2 # stack[pointer]
     sb $t3, 0($t4) # Store s[i] in stack[pointer]
     addiu $t2, $t2, 1 # pointer++
-    j increment_i
+    j increment_i_brackets
     nop
 
-branch1: # line 102 in C
+branch1_brackets: # line 102 in C
     # else if (s[i] == ')' || s[i] == '}' || s[i] == ']')
     addiu $t4, $zero, 41 # ascii of ')'
     seq $t5, $t3, $t4 # s[i] == ')'
@@ -213,112 +213,215 @@ branch1: # line 102 in C
     # (s[i] == ')' || s[i] == '}' || s[i] == ']')
     or $t5, $t5, $t6 # ')' || '}'
     or $t5, $t5, $t7 # (')' || '}') || ']'
-    beq $t5, $zero, increment_i # if condition is false
+    beq $t5, $zero, increment_i_brackets # if condition is false
     nop
     # If condition is true: if (s[i] == ')' || s[i] == '}' || s[i] == ']') == 1
     # if (pointer == 0)
-    beq $t2, $zero, return_1
+    beq $t2, $zero, return_1_brackets
     nop
     # else
     # if (s[i] == ')')
     addiu $t4, $zero, 41 # ascii of ')'
-    beq $t3, $t4, branch2 
+    beq $t3, $t4, branch2_brackets
     nop
-    j branch3 # if (s[i] == ']')
+    j branch3_brackets # if (s[i] == ']')
     nop
 
-branch2: # line 109 in C
+branch2_brackets: # line 109 in C
     # if (stack[pointer-1] != '(')
     addiu $t4, $t2, -1 # t4 = pointer - 1
     addu $t5, $t1, $t4 # t5 = address of stack[pointer-1]
     addiu $t4, $zero, 40 # ascii of '('
     lbu $t5, 0($t5) # # t5 = stack[pointer-1]
-    bne $t5, $t4, return_1 
+    bne $t5, $t4, return_1_brackets
     nop
     # else
-    j branch3 # if (s[i] == ']')
+    j branch3_brackets # if (s[i] == ']')
     nop
 
-branch3: # line 114 in C
+branch3_brackets: # line 114 in C
     # if (s[i] == ']')
     addiu $t4, $zero, 93 # ascii of ']'
-    beq $t3, $t4, branch4
+    beq $t3, $t4, branch4_brackets
     nop
     # else
-    j branch5 # if (s[i] == '}')
+    j branch5_brackets # if (s[i] == '}')
     nop
 
-branch4: # line 116 in C
+branch4_brackets: # line 116 in C
     # if (stack[pointer-1] != '[')
     addiu $t4, $t2, -1 # t4 = pointer - 1
     addu $t5, $t1, $t4 # t5 = address of stack[pointer-1]
     lbu $t5, 0($t5) # t5 = stack[pointer-1]
     addiu $t4, $zero, 91 # ascii of '['
-    bne $t5, $t4, return_1 
+    bne $t5, $t4, return_1_brackets
     nop
     # else
-    j branch5 # if (s[i] == '}')
+    j branch5_brackets # if (s[i] == '}')
     nop
 
-branch5: # line 121 in C
+branch5_brackets: # line 121 in C
     # if (s[i] == }')
     addiu $t4, $zero, 125 # ascii of '}'
-    beq $t3, $t4, branch6
+    beq $t3, $t4, branch6_brackets
     nop
     # else
     addiu $t2, $t2, -1 # pointer--
-    j increment_i
+    j increment_i_brackets
     nop
 
-branch6: # line 123 in C
+branch6_brackets: # line 123 in C
     # if (stack[pointer-1] != '{')
     addiu $t4, $t2, -1 # t4 = pointer - 1
     addu $t5, $t1, $t4 # t5 = address of stack[pointer-1]
     lbu $t5, 0($t5) # t5 = stack[pointer-1]
     addiu $t4, $zero, 123 # ascii of '{'
-    bne $t5, $t4, return_1 
+    bne $t5, $t4, return_1_brackets
     nop
     # else
     addiu $t2, $t2, -1 # pointer--
-    j increment_i
+    j increment_i_brackets
     nop
 
-end_while:
-    beq $t2, $zero, return_0
+end_while_brackets:
+    beq $t2, $zero, return_0_brackets
     nop
-    j return_1
+    j return_1_brackets
     nop
 
-return_0:
+return_0_brackets:
     addiu $v0, $zero, 0
     jr $ra
     nop
 
-return_1:
+return_1_brackets:
     addiu $v0, $zero, 1
     jr $ra
     nop
 
-increment_i:
+increment_i_brackets:
     addiu $t0, $t0, 1 # i++
-    j while_loop
+    j while_loop_brackets
     nop
     
 
 # --------------------------
 # --------------------------
-#t0 
-#t1 
-#t2 
-#t3 
-#t4 
-#t5 
+#a0 address of input file pointer 
+#t0 i
+#t1 s[i]
+#t2 j
+#t3 c
+#t4
+#t5 s[i-j]
 #t6 
-#t7 free
-#t8 free
-#t9 free
+#t7 
+#t8 
+#t9 
+
 
 check_semicolons:
+    addiu $t0, $zero, 0 # t0 = i = 0
+
+while_loop_semi:
+    # while (1) i.e. loop infinitely until break statement
+
+    # if (s[i] == '\0' || s[i] == '\n')
+    addu $t1, $a0, $t0 # t1 = address of s[i]
+    lbu $t1, 0($t1) # t1 = s[i]
+    # t2 = (s[i] == '\0')
+    seq $t2, $t1, $zero
+    # t3 = (s[i] == '\n')
+    addiu $t4, $zero, 10 # t4 = ascii of '\n'
+    seq $t3, $t1, $t4
+    # t4 = (s[i] == '\0' || s[i] == '\n')
+    or $t4, $t2, $t3
+    beq $t4, $zero, branch1_semi # if condition is false
+    nop
+
+    # if condition is true
+    addiu $t2, $zero, 1 # t2 = j = 1
+    addu $t3, $zero, $zero # t3 = c = '\0'
+
+inner_while_semi:
+    # while (((i-j) >= 0) && (s[i - j] != '\n'))
+    subu $t4, $t0, $t2 # t4 = i - j
+    # Since both conditions must be true (&&), check them one by one
+    # Check first condition first
+    bltz $t4, branch2_semi # bltz = branch if less than zero
+    nop
+    # Check second condition
+    addu $t5, $a0, $t4 # t5 = address of s[i-j]
+    lbu $t5, 0($t5) # t5 = s[i-j]
+    addiu $t4, $zero, 10 # t4 = ascii of '\n'
+    beq $t5, $t4, branch2_semi
+    nop
+
+    # if (s[i-j] != ' ' && s[i-j] != '\t' && s[i-j] != '\r')
+    addiu $t4, $zero, 32 # t4 = ascii of ' '
+    beq $t5, $t4, increment_j_semi
+    nop
+
+    addiu $t4, $zero, 9 # t4 = ascii of '\t'
+    beq $t5, $t4, increment_j_semi # If tab, condition is false
+    nop
+
+    addiu $t4, $zero, 13 # t4 = ascii of '\r'
+    beq $t5, $t4, increment_j_semi # If carriage return, condition is false
+    nop
+
+    # All three comparisons are true
+    addu $t3, $t5, $zero # c = s[i-j]
+    j branch2_semi # break away from inner while loop
+    nop
+
+branch1_semi: # line 181 in C
+    # if (s[i] == '\0')
+    beq $t1, $zero, return_0_semi # end the infinite outer loop and return 0
+    nop
+    addiu $t0, $t0, 1 # i++
+    j while_loop_semi
+    nop
+
+branch2_semi: # line 174 in C
+    # if (c != '\0')
+    beq $t3, $zero, branch1_semi
+    nop
+    # else
+    # if (!(c == ';' || c == ':' || c == '{' || c == '}'))
+    addiu $t4, $zero, 59 # t4 = ascii of ';'
+    seq $t6, $t3, $t4 # t6 = (c == ';')
+    addiu $t4, $zero, 58 # t4 = ascii of ':'
+    seq $t7, $t3, $t4 # t7 = (c == ':')
+    or $t6, $t6, $t7 # t6 = (c == ';' || c == ':')
+
+    addiu $t4, $zero, 123 # t4 = ascii of '{'
+    seq $t7, $t3, $t4 # t7 = (c == '{')
+    or $t6, $t6, $t7 # add (c == '{') to current t6
+
+    addiu $t4, $zero, 125 # t4 = ascii of '}'
+    seq $t7, $t3, $t4 # t7 = (c == '}')
+    or $t6, $t6, $t7 # t6 = combined all four conditions OR-ed
+
+    beq $t6, $zero, return_1_semi
+    nop
+    j branch1_semi
+    nop
+
+increment_j_semi:
+    addiu $t2, $t2, 1 # j++
+    j inner_while_semi
+    nop
+
+return_0_semi:
+    addiu $v0, $zero, 0
+    jr $ra
+    nop
+
+return_1_semi:
+    addiu $v0, $zero, 1
+    jr $ra
+    nop
 
 
 # --------------------------
@@ -330,9 +433,9 @@ check_semicolons:
 #t4 
 #t5 
 #t6 
-#t7 free
-#t8 free
-#t9 free
+#t7 
+#t8 
+#t9 
 
 bonus1:
     # Add your code here.
