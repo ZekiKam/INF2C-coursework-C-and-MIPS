@@ -1,0 +1,20 @@
+<svg width="124.4" height="20" viewBox="0 0 1244 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tests: 16/16 passed">
+  <title>Tests: 16/16 passed</title>
+  <linearGradient id="a" x2="0" y2="100%">
+    <stop offset="0" stop-opacity=".1" stop-color="#EEE"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <mask id="m"><rect width="1244" height="200" rx="30" fill="#FFF"/></mask>
+  <g mask="url(#m)">
+    <rect width="391" height="200" fill="#555"/>
+    <rect width="853" height="200" fill="#4c1" x="391"/>
+    <rect width="1244" height="200" fill="url(#a)"/>
+  </g>
+  <g aria-hidden="true" fill="#fff" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="291" fill="#000" opacity="0.25">Tests</text>
+    <text x="50" y="138" textLength="291">Tests</text>
+    <text x="446" y="148" textLength="753" fill="#000" opacity="0.25">16/16 passed</text>
+    <text x="436" y="138" textLength="753">16/16 passed</text>
+  </g>
+  
+</svg>
