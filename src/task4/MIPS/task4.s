@@ -11,10 +11,12 @@ find_len_loop:
     # Each char is stored as one byte, followed by \0 at the end
     lbu $t0, 0($a0) # load (byte) s[l] (current char)
     beq $t0, $zero, find_len_end # if end of string (current == null): return
+    nop
 
     addiu $v0, $v0, 1 # l++
     addiu $a0, $a0, 1 # Next char in string (next byte)
     j find_len_loop
+    nop
 
 find_len_end:
     jr $ra

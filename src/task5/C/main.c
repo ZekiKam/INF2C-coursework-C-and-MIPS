@@ -1,6 +1,17 @@
 #include "task5.h"
 
 int main(void) {
+    printInt(task5("abc", "")); //0
+    printLn();
+    return 0;
+}
+/*
+    printInt(task5("","")); //0
+    printLn();
+    printInt(task5("hellohellohello", "hello")); //3
+    printLn();
+
+
     printInt(task5("hellohellohello", "hello")); //3
     printLn();
 
@@ -69,3 +80,4 @@ int main(void) {
 
     return 0;
 }
+    */
