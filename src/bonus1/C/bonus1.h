@@ -6,4 +6,17 @@
 #include "libio.h"
 /* Return 0 for valid syntax, 1 for a syntax error. */
 int bonus1(const char *input);
+
+// Individual syntax checking functions
+int check_brackets(const char *s);
+int check_semicolons(const char *s);
+
+/*
+int check_variables(const char *s);
+int check_expressions(const char *s); 
+int check_func_dec(const char *s);
+int check_if_else(const char *s);
+int check_loops(const char *s);
+*/
+
 #endif
